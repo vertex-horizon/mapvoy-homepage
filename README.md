@@ -1,11 +1,11 @@
 # Mapvoy production hosting
 
-`https://mapvoy.app/` is the canonical product website. This repository contains only its GitHub Pages deployment configuration. The single website source lives in [company-homepage](https://github.com/vertex-horizon/company-homepage).
+`https://mapvoy.app/` is the canonical product website. This repository contains only its GitHub Pages deployment configuration. The single website source lives in [vertex-horizon-site](https://github.com/vertex-horizon/vertex-horizon-site).
 
 After merging website changes, deploy the exact source commit with:
 
 ```sh
-gh workflow run deploy.yml --repo vertex-horizon/mapvoy-homepage -f source_ref=<full-company-homepage-main-SHA>
+gh workflow run deploy.yml --repo vertex-horizon/mapvoy-homepage -f source_ref=<full-vertex-horizon-site-main-SHA>
 ```
 
 The workflow checks out that source, builds `npm run build:mapvoy`, and publishes `dist-mapvoy`. No source copy, cross-repository secret, or second dependency lockfile is maintained here. The run summary records the exact source commit.

@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       source_ref:
-        description: Company-homepage main commit to publish
+        description: vertex-horizon-site main commit to publish
         required: true
         default: main
         type: string
@@ -24,7 +24,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          repository: vertex-horizon/company-homepage
+          repository: vertex-horizon/vertex-horizon-site
           ref: ${{ inputs.source_ref }}
           fetch-depth: 0
       - name: Verify mainline source
@@ -38,6 +38,9 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build:mapvoy
+        env:
+          VITE_PROVIDER_ADDRESS: ${{ secrets.PROVIDER_ADDRESS }}
+          VITE_PROVIDER_PHONE: ${{ secrets.PROVIDER_PHONE }}
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
